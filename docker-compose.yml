@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  api:
+    build: .
+    ports:
+      - "3100:3100"
+    env_file:
+      - .env
+    volumes:
+      - eapi_storage:/app/storage
+      - ./src:/app/src:ro  # For development: mount source code read-only
+    depends_on:
+      - redis
+    environment:
+      - NODE_ENV=development
+
+  redis:
+    image: redis:7-alpine
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+
+volumes:
+  eapi_storage:
+  redis_data:
